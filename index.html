@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Sweetest Sayra 🌸</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1b0722 0%, #07020a 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+        }
+
+        /* Magical ambient background glow */
+        .bg-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 80%, rgba(255, 105, 180, 0.14) 0%, transparent 60%),
+                        radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 182, 193, 0.06) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: block;
+        }
+
+        /* --- Envelope / Entrance Screen --- */
+        .intro-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.8s;
+            background: radial-gradient(circle at center, #1e0928 0%, #08020c 100%);
+        }
+
+        .intro-container.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.4rem;
+            color: #ffb3c6;
+            text-shadow: 0 0 20px rgba(255, 133, 161, 0.6);
+            margin-bottom: 8px;
+            text-align: center;
+            animation: floatText 3s ease-in-out infinite;
+        }
+
+        .intro-subtitle {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #f7cad0;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background: #ff758f;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), inset 0 -8px 20px rgba(0, 0, 0, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: -120px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-bottom: 120px solid #ff85a1;
+            transform-origin: bottom;
+            transition: transform 0.6s ease;
+            z-index: 1;
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid #ff5c7a;
+            border-right: 140px solid #ff5c7a;
+            border-bottom: 110px solid #ff4766;
+            z-index: 3;
+            border-radius: 0 0 16px 16px;
+        }
+
+        .envelope-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 280px;
+            height: 100px;
+            background: #ff3355;
+            clip-path: polygon(0% 100%, 50% 35%, 100% 100%);
+            z-index: 4;
+            border-radius: 0 0 16px 16px;
+        }
+
+        .heart-seal {
+            position: absolute;
+            width: 66px;
+            height: 66px;
+            background: #d90429;
+            transform: rotate(-45deg);
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            top: 50%;
+            left: 50%;
+            margin-top: -33px;
+            margin-left: -33px;
+            animation: pulseHeart 1.5s infinite ease-in-out;
+        }
+
+        .heart-seal::before, .heart-seal::after {
+            content: '';
+            position: absolute;
+            width: 66px;
+            height: 66px;
+            background: #d90429;
+            border-radius: 50%;
+        }
+
+        .heart-seal::before { top: -33px; left: 0; }
+        .heart-seal::after { left: 33px; top: 0; }
+
+        .heart-text {
+            transform: rotate(45deg);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            z-index: 6;
+            pointer-events: none;
+            text-transform: uppercase;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        @keyframes pulseHeart {
+            0% { transform: rotate(-45deg) scale(0.95); box-shadow: 0 4px 12px rgba(217, 4, 41, 0.4); }
+            50% { transform: rotate(-45deg) scale(1.08); box-shadow: 0 8px 25px rgba(217, 4, 41, 0.7); }
+            100% { transform: rotate(-45deg) scale(0.95); box-shadow: 0 4px 12px rgba(217, 4, 41, 0.4); }
+        }
+
+        /* --- Romantic Message Card --- */
+        .message-card {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-30px);
+            width: 90%;
+            max-width: 520px;
+            background: rgba(26, 8, 34, 0.76);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 179, 198, 0.35);
+            border-radius: 24px;
+            padding: 28px 32px;
+            text-align: center;
+            z-index: 5;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(255, 105, 180, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 2s cubic-bezier(0.16, 1, 0.3, 1), transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .message-card.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .card-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff85a1;
+            margin-bottom: 14px;
+            text-shadow: 0 0 15px rgba(255, 133, 161, 0.5);
+        }
+
+        .card-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: #ffe5ec;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .highlight-text {
+            color: #ffb3c6;
+            font-weight: 600;
+        }
+
+        .card-hint {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #ffb3c6;
+            text-transform: uppercase;
+            font-weight: 600;
+            animation: pulseHint 2.5s infinite ease-in-out;
+            border-top: 1px solid rgba(255, 179, 198, 0.15);
+            padding-top: 14px;
+        }
+
+        @keyframes pulseHint {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Audio Toggle Button */
+        .audio-toggle {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            width: 46px;
+            height: 46px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .audio-toggle.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .audio-toggle:hover {
+            transform: scale(1.1);
+            background: rgba(255, 133, 161, 0.35);
+            border-color: rgba(255, 133, 161, 0.6);
+        }
+
+        /* Bottom Hint */
+        .bottom-tip {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            color: rgba(255, 210, 225, 0.85);
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 2s ease;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+            text-align: center;
+            width: 90%;
+        }
+
+        .bottom-tip.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <!-- Entrance Screen -->
+    <div class="intro-container" id="intro">
+        <h1 class="intro-title">For Sayra ✨</h1>
+        <p class="intro-subtitle">Tap the heart to open</p>
+        <div class="envelope-wrapper" id="envelopeBtn">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-bottom"></div>
+                <div class="heart-seal">
+                    <span class="heart-text">Open</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Card -->
+    <div class="message-card" id="messageCard">
+        <h2 class="card-title">To My Sweetest Sayra ❤️</h2>
+        <p class="card-text">
+            Sayra, you are truly the <span class="highlight-text">sweetest person ever</span> to walk this earth.<br><br>
+            Please know that you never have to feel sad or carry any heavy burdens on your own. You should always, always be happy, because your smile lights up everything.<br><br>
+            Remember: <span class="highlight-text">you will never be alone</span>. No matter what, I am always going to be right here, right beside you, through every single moment.<br><br>
+            You deserve every ounce of happiness in this entire world. ❤️
+        </p>
+        <div class="card-hint">🌸 Tap anywhere to grow flowers for you 🌸</div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <button class="audio-toggle" id="audioToggle" title="Toggle Music">🔊</button>
+    <div class="bottom-tip" id="bottomTip">Tap anywhere on the screen to plant new flowers ✨</div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const intro = document.getElementById('intro');
+        const envelopeBtn = document.getElementById('envelopeBtn');
+        const messageCard = document.getElementById('messageCard');
+        const audioToggle = document.getElementById('audioToggle');
+        const bottomTip = document.getElementById('bottomTip');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // --- MUSIC SYNTHESIZER (Web Audio API) ---
+        let audioCtx = null;
+        let isMuted = false;
+        let melodyTimer = null;
+
+        const melodyNotes = [
+            261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50
+        ]; // Pentatonic C Major (C4 - C6)
+
+        const chordProgression = [
+            [130.81, 196.00, 261.63, 329.63], // C Major
+            [174.61, 261.63, 349.23, 440.00], // F Major
+            [220.00, 329.63, 440.00, 523.25], // A Minor
+            [196.00, 293.66, 392.00, 493.88], // G Major
+            [130.81, 196.00, 261.63, 329.63], // C Major
+            [174.61, 261.63, 349.23, 440.00], // F Major
+            [146.83, 220.00, 293.66, 349.23], // D minor 7
+            [196.00, 293.66, 392.00, 493.88]  // G Major
+        ];
+
+        function initAudio() {
+            if (audioCtx) return;
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+            startAmbientMusic();
+        }
+
+        function playTone(freq, duration, type = 'sine', volume = 0.05, delay = 0) {
+            if (isMuted || !audioCtx) return;
+            const now = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(volume, now + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + duration);
+        }
+
+        function playChimeNote(freq) {
+            playTone(freq, 1.6, 'sine', 0.09);
+            playTone(freq * 2, 1.1, 'triangle', 0.04, 0.02);
+            playTone(freq * 1.5, 1.3, 'sine', 0.03, 0.04);
+        }
+
+        function startAmbientMusic() {
+            let chordIndex = 0;
+            melodyTimer = setInterval(() => {
+                if (isMuted) return;
+                const chord = chordProgression[chordIndex % chordProgression.length];
+
+                // Deep gentle bass note
+                playTone(chord[0], 3.2, 'sine', 0.06);
+                
+                // Arpeggiated chords
+                setTimeout(() => playTone(chord[1], 2.2, 'sine', 0.04), 250);
+                setTimeout(() => playTone(chord[2], 1.8, 'sine', 0.03), 500);
+                setTimeout(() => playTone(chord[3], 1.6, 'sine', 0.03), 750);
+
+                // High tender melody bell notes
+                if (Math.random() > 0.25) {
+                    const note = melodyNotes[Math.floor(Math.random() * melodyNotes.length)];
+                    setTimeout(() => playTone(note, 2.0, 'triangle', 0.025), 1000);
+                }
+                if (Math.random() > 0.6) {
+                    const note2 = melodyNotes[Math.floor(Math.random() * melodyNotes.length)];
+                    setTimeout(() => playTone(note2, 1.8, 'sine', 0.02), 1500);
+                }
+
+                chordIndex++;
+            }, 2200);
+        }
+
+        audioToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isMuted = !isMuted;
+            audioToggle.innerText = isMuted ? '🔇' : '🔊';
+            audioToggle.style.background = isMuted ? 'rgba(255,255,255,0.06)' : 'rgba(255, 133, 161, 0.35)';
+        });
+
+
+        // --- NATURE & FLOWER ENGINE ---
+        const stems = [];
+        const flowers = [];
+        const particles = [];
+        const wind = { x: 0.08, targetX: 0.08 };
+
+        setInterval(() => {
+            wind.targetX = (Math.random() - 0.3) * 0.18;
+        }, 4000);
+
+        class Stem {
+            constructor(startX, startY, targetLength, angle, color, thickness = 4) {
+                this.points = [{ x: startX, y: startY }];
+                this.startX = startX;
+                this.startY = startY;
+                this.angle = angle;
+                this.targetLength = targetLength;
+                this.currentLength = 0;
+                this.color = color || `hsl(${105 + Math.random() * 35}, ${45 + Math.random() * 15}%, ${20 + Math.random() * 8}%)`;
+                this.thickness = thickness;
+                this.speed = 1.6 + Math.random() * 1.5;
+                this.curve = (Math.random() - 0.5) * 0.5;
+                this.isDone = false;
+                this.branches = [];
+                this.leaves = [];
+                this.hasFlower = false;
+            }
+
+            update() {
+                if (this.currentLength < this.targetLength) {
+                    this.currentLength += this.speed;
+                    const progress = this.currentLength / this.targetLength;
+                    
+                    const curAngle = this.angle + Math.sin(progress * Math.PI) * this.curve;
+                    const last = this.points[this.points.length - 1];
+                    const nextX = last.x + Math.cos(curAngle) * this.speed;
+                    const nextY = last.y + Math.sin(curAngle) * this.speed;
+                    
+                    this.points.push({ x: nextX, y: nextY });
+
+                    // Leaf sprouts
+                    if (Math.random() < 0.05 && this.points.length > 8 && this.points.length < 80) {
+                        this.leaves.push({
+                            x: nextX,
+                            y: nextY,
+                            maxSize: 5 + Math.random() * 9,
+                            size: 0,
+                            side: Math.random() > 0.5 ? 1 : -1,
+                            angle: curAngle + (Math.random() > 0.5 ? 0.9 : -0.9),
+                            growth: 0
+                        });
+                    }
+
+                    // Side branching
+                    if (this.targetLength > 140 && Math.random() < 0.015 && progress > 0.25 && progress < 0.65 && this.branches.length < 2) {
+                        const bAngle = curAngle + (Math.random() > 0.5 ? 0.65 : -0.65);
+                        const bStem = new Stem(nextX, nextY, this.targetLength * 0.55, bAngle, this.color, this.thickness * 0.65);
+                        stems.push(bStem);
+                        this.branches.push(bStem);
+                    }
+                } else if (!this.isDone) {
+                    this.isDone = true;
+                    if (!this.hasFlower) {
+                        const tip = this.points[this.points.length - 1];
+                        createFlowerAt(tip.x, tip.y);
+                        this.hasFlower = true;
+                    }
+                }
+
+                this.leaves.forEach(l => {
+                    if (l.growth < 1) l.growth += 0.04;
+                });
+            }
+
+            draw() {
+                if (this.points.length < 2) return;
+                
+                ctx.beginPath();
+                ctx.moveTo(this.points[0].x, this.points[0].y);
+                for (let i = 1; i < this.points.length; i++) {
+                    ctx.lineTo(this.points[i].x, this.points[i].y);
+                }
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = this.thickness;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+
+                this.leaves.forEach(l => {
+                    const s = l.maxSize * l.growth;
+                    ctx.save();
+                    ctx.translate(l.x, l.y);
+                    ctx.rotate(l.angle);
+                    ctx.beginPath();
+                    ctx.ellipse(s, 0, s, s * 0.42, 0, 0, Math.PI * 2);
+                    ctx.fillStyle = l.side > 0 ? this.color : `hsl(${100 + Math.random()*20}, 42%, 26%)`;
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+                    ctx.stroke();
+                    ctx.restore();
+                });
+            }
+        }
+
+        class Flower {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.scale = 0;
+                this.targetScale = 0.75 + Math.random() * 0.65;
+                this.growthSpeed = 0.010 + Math.random() * 0.012;
+                this.petalCount = [5, 6, 8, 10, 12, 16][Math.floor(Math.random() * 6)];
+                
+                const palettes = [
+                    { base: 345, s: 95, l: 60, name: 'rose' },          // Rose Red / Blush
+                    { base: 332, s: 98, l: 74, name: 'sakura' },        // Cherry Blossom
+                    { base: 312, s: 90, l: 65, name: 'peony' },         // Peony Magenta
+                    { base: 198, s: 92, l: 66, name: 'forgetmenot' },   // Blue Forget-me-not
+                    { base: 268, s: 86, l: 64, name: 'violet' },        // Lavender Violet
+                    { base: 38, s: 100, l: 62, name: 'dahlia' }         // Sunset Gold
+                ];
+                const pal = palettes[Math.floor(Math.random() * palettes.length)];
+                this.hue = pal.base + (Math.random() * 16 - 8);
+                this.sat = pal.s;
+                this.light = pal.l;
+                this.type = pal.name;
+
+                this.rotSpeed = (Math.random() - 0.5) * 0.006;
+                this.angle = Math.random() * Math.PI * 2;
+                this.layers = this.type === 'rose' || this.type === 'peony' ? 3 + Math.floor(Math.random() * 2) : 2;
+                this.maxPetalLen = 22 + Math.random() * 18;
+                this.centerRadius = 5 + Math.random() * 5;
+                this.isBloomed = false;
+
+                // Birth burst
+                for (let i = 0; i < 14; i++) {
+                    const a = Math.random() * Math.PI * 2;
+                    const sp = 1.2 + Math.random() * 2.2;
+                    particles.push(new Particle(
+                        this.x, this.y,
+                        Math.cos(a) * sp, Math.sin(a) * sp,
+                        `hsl(${this.hue}, 100%, 75%)`,
+                        1.5 + Math.random() * 2.5,
+                        70 + Math.random() * 40
+                    ));
+                }
+                playChimeNote(220 + Math.random() * 440);
+            }
+
+            update() {
+                if (this.scale < this.targetScale) {
+                    this.scale += this.growthSpeed;
+                    if (Math.random() < 0.08) {
+                        const a = Math.random() * Math.PI * 2;
+                        const d = this.scale * this.maxPetalLen * 0.5;
+                        particles.push(new Particle(
+                            this.x + Math.cos(a) * d,
+                            this.y + Math.sin(a) * d,
+                            Math.cos(a) * 0.2 + wind.x,
+                            Math.sin(a) * 0.2 - 0.2,
+                            `hsl(${(this.hue + 25) % 360}, 100%, 82%)`,
+                            1.2 + Math.random() * 1.8,
+                            100
+                        ));
+                    }
+                } else if (!this.isBloomed) {
+                    this.isBloomed = true;
+                }
+                this.angle += this.rotSpeed;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+
+                const s = this.scale;
+
+                for (let layer = this.layers; layer > 0; layer--) {
+                    const layerFactor = layer / this.layers;
+                    const petalLen = this.maxPetalLen * s * (0.55 + layerFactor * 0.45);
+                    const petalWidth = petalLen * (this.type === 'rose' ? 0.95 : 0.55);
+                    const curCount = Math.max(5, Math.floor(this.petalCount * (0.7 + layerFactor * 0.3)));
+
+                    const layerHue = (this.hue + (this.layers - layer) * 10) % 360;
+                    const layerLight = Math.min(86, this.light - (layer - 1) * 5);
+
+                    ctx.fillStyle = `hsl(${layerHue}, ${this.sat}%, ${layerLight}%)`;
+                    ctx.strokeStyle = `hsl(${layerHue}, ${this.sat}%, ${Math.max(15, layerLight - 22)}%)`;
+                    ctx.lineWidth = 0.8;
+
+                    for (let i = 0; i < curCount; i++) {
+                        ctx.save();
+                        ctx.rotate((i * Math.PI * 2) / curCount);
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+
+                        if (this.type === 'rose') {
+                            ctx.bezierCurveTo(-petalWidth * 1.1, -petalLen * 0.4, -petalWidth * 0.7, -petalLen, 0, -petalLen);
+                            ctx.bezierCurveTo(petalWidth * 0.7, -petalLen, petalWidth * 1.1, -petalLen * 0.4, 0, 0);
+                        } else if (this.type === 'sakura') {
+                            ctx.bezierCurveTo(-petalWidth * 0.8, -petalLen * 0.45, -petalWidth * 0.6, -petalLen * 0.95, -petalWidth * 0.2, -petalLen);
+                            ctx.lineTo(0, -petalLen * 0.85);
+                            ctx.lineTo(petalWidth * 0.2, -petalLen);
+                            ctx.bezierCurveTo(petalWidth * 0.6, -petalLen * 0.95, petalWidth * 0.8, -petalLen * 0.45, 0, 0);
+                        } else {
+                            ctx.quadraticCurveTo(-petalWidth, -petalLen * 0.5, 0, -petalLen);
+                            ctx.quadraticCurveTo(petalWidth, -petalLen * 0.5, 0, 0);
+                        }
+                        ctx.fill();
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+
+                // Center
+                ctx.beginPath();
+                ctx.arc(0, 0, this.centerRadius * s, 0, Math.PI * 2);
+                ctx.fillStyle = `hsl(${(this.hue + 40) % 360}, 95%, 68%)`;
+                ctx.shadowBlur = 8 * s;
+                ctx.shadowColor = `hsl(${(this.hue + 40) % 360}, 100%, 75%)`;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                const dots = 7;
+                ctx.fillStyle = '#fff9e6';
+                for (let i = 0; i < dots; i++) {
+                    const sa = (i * Math.PI * 2) / dots;
+                    const sd = this.centerRadius * s * 0.6;
+                    ctx.beginPath();
+                    ctx.arc(Math.cos(sa) * sd, Math.sin(sa) * sd, 1.2 * s, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, vx, vy, color, size, life = 100) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.color = color;
+                this.size = size;
+                this.life = life;
+                this.maxLife = life;
+                this.alpha = 1;
+            }
+
+            update() {
+                this.x += this.vx + wind.x;
+                this.y += this.vy;
+                this.life--;
+                this.alpha = Math.max(0, this.life / this.maxLife);
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = this.size * 3;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class FloatingPetal {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * height;
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = -25;
+                this.size = 5 + Math.random() * 10;
+                this.speedY = 0.7 + Math.random() * 1.3;
+                this.speedX = (Math.random() - 0.2) * 1.1;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spinSpeed = (Math.random() - 0.5) * 0.035;
+                this.color = `hsl(${335 + Math.random() * 25}, 92%, ${70 + Math.random() * 15}%)`;
+                this.swayAmount = 0.8 + Math.random() * 1.8;
+                this.swayFreq = 0.01 + Math.random() * 0.02;
+                this.swayTimer = Math.random() * 100;
+            }
+
+            update() {
+                this.swayTimer += this.swayFreq;
+                this.x += Math.sin(this.swayTimer) * this.swayAmount + wind.x * 2.2;
+                this.y += this.speedY;
+                this.angle += this.spinSpeed;
+
+                if (this.y > height + 25 || this.x < -25 || this.x > width + 25) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-this.size * 0.7, -this.size * 0.7, -this.size * 1.1, this.size * 0.2, 0, this.size);
+                ctx.bezierCurveTo(this.size * 1.1, this.size * 0.2, this.size * 0.7, -this.size * 0.7, 0, 0);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = 0.8;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFlowerAt(x, y) {
+            flowers.push(new Flower(x, y));
+        }
+
+        function sproutStem(x, y) {
+            const angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.55;
+            const len = 90 + Math.random() * 130;
+            stems.push(new Stem(x, y, len, angle));
+        }
+
+        function startGardenBloom() {
+            const count = Math.max(12, Math.floor(width / 42));
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const startX = (i / count) * width + (Math.random() - 0.5) * 20;
+                    const startY = height + 10;
+                    const len = height * (0.24 + Math.random() * 0.52);
+                    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.45;
+                    stems.push(new Stem(startX, startY, len, angle));
+                }, i * 140);
+            }
+
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    const side = Math.random() > 0.5 ? 1 : 0;
+                    const startX = side === 0 ? Math.random() * 120 : width - Math.random() * 120;
+                    stems.push(new Stem(startX, -10, 70 + Math.random() * 110, Math.PI / 3 + (side === 0 ? 0 : Math.PI / 3)));
+                }, 1200 + i * 350);
+            }
+
+            for (let i = 0; i < 35; i++) {
+                particles.push(new FloatingPetal());
+            }
+
+            setTimeout(() => {
+                messageCard.classList.add('show');
+                audioToggle.classList.add('show');
+                bottomTip.classList.add('show');
+            }, 3200);
+        }
+
+        // --- INTERACTION ---
+        envelopeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            intro.classList.add('hidden');
+            initAudio();
+            startGardenBloom();
+        });
+
+        window.addEventListener('click', (e) => {
+            if (intro.classList.contains('hidden')) {
+                sproutStem(e.clientX, height + 10);
+                
+                for (let i = 0; i < 8; i++) {
+                    const a = Math.random() * Math.PI * 2;
+                    const sp = 1 + Math.random() * 2.5;
+                    particles.push(new Particle(
+                        e.clientX, e.clientY,
+                        Math.cos(a) * sp, Math.sin(a) * sp - 0.4,
+                        `hsl(${Math.random() * 360}, 100%, 78%)`,
+                        1.5 + Math.random() * 2,
+                        70
+                    ));
+                }
+            }
+        });
+
+        window.addEventListener('touchstart', (e) => {
+            if (intro.classList.contains('hidden') && e.touches.length > 0) {
+                const t = e.touches[0];
+                sproutStem(t.clientX, height + 10);
+            }
+        });
+
+        // --- ANIMATION LOOP ---
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            stems.forEach(s => {
+                s.update();
+                s.draw();
+            });
+
+            flowers.forEach(f => {
+                f.update();
+                f.draw();
+            });
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                if (!(p instanceof FloatingPetal) && p.life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (Math.random() < 0.04 && particles.filter(p => !(p instanceof FloatingPetal)).length < 130) {
+                particles.push(new Particle(
+                    Math.random() * width,
+                    height - Math.random() * 180,
+                    (Math.random() - 0.5) * 0.4,
+                    -0.2 - Math.random() * 0.5,
+                    `rgba(255, ${200 + Math.random() * 55}, 130, 0.75)`,
+                    1 + Math.random() * 1.6,
+                    200 + Math.random() * 180
+                ));
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
